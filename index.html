@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For the One I Miss | Happy Birthday</title>
+<style>
+:root{--ink:#090713;--rose:#e88cac;--blush:#f8d8e5;--gold:#f3d7a0;--paper:#fff4ec;--wine:#6c183b}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--ink);color:#fff4f6;font-family:Georgia,"Times New Roman",serif}
+body{overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.scene{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:30px 18px;overflow:hidden}
+.haze{position:absolute;width:80vw;height:80vw;border-radius:50%;background:radial-gradient(circle,rgba(136,35,81,.27),transparent 68%);filter:blur(20px);animation:breath 9s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(1.18);opacity:.65}}
+.screen{width:min(820px,100%);text-align:center;position:relative}
+.hidden{display:none!important}
+.kicker{font:10px Arial,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#cda8bf}
+h1{font-size:clamp(2.3rem,8vw,5.7rem);font-weight:normal;line-height:1.03;margin:24px 0;color:#f6d8e5;text-shadow:0 0 35px #b04c7d55}
+.lead{color:#cbb9cf;font-size:clamp(1rem,2.5vw,1.25rem);line-height:1.9}
+.btn{border:1px solid #e8b7ce99;background:linear-gradient(135deg,#50152e99,#170f24aa);color:#f6d7a4;border-radius:40px;padding:15px 27px;margin-top:27px;cursor:pointer;letter-spacing:.13em;font:11px Arial,sans-serif;text-transform:uppercase;transition:.4s;box-shadow:0 0 25px #8c315522}
+.btn:hover{transform:translateY(-3px);background:#6c183b}
+.btn.subtle{background:transparent;border-color:#e8b7ce55;color:#e6c4d4;margin-left:10px}
+.btn.subtle:hover{background:#50152e88;color:#f6d7a4}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.actions .btn{margin-top:12px}
+.note{font:10px Arial,sans-serif;letter-spacing:.12em;color:#7e7189;margin-top:18px}
+.fade{animation:fade 2.1s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.video-frame{max-width:680px;margin:22px auto 0;padding:10px;border-radius:18px;background:linear-gradient(145deg,rgba(243,215,160,.25),rgba(108,24,59,.35));border:1px solid rgba(243,215,160,.45);box-shadow:0 20px 60px rgba(0,0,0,.65),0 0 35px rgba(199,90,135,.22)}
+.video-frame video{display:block;width:100%;max-height:62vh;border-radius:12px;background:#000;outline:none}
+.film-title{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#cfa6bd;margin-bottom:24px}
+.words{font-size:clamp(1.5rem,5vw,3.3rem);line-height:1.45;font-weight:normal;min-height:160px;display:grid;place-items:center;text-shadow:0 0 25px #a3467255}
+.visual{height:170px;position:relative;margin:12px auto 22px}
+.light{position:absolute;top:50%;font-size:24px;color:var(--gold);filter:drop-shadow(0 0 13px #ffe4a4);animation:twinkle 2s infinite}
+.light.a{left:14%}.light.b{right:14%;animation-delay:1s}
+.bridge{position:absolute;left:18%;right:18%;top:50%;height:1px;background:linear-gradient(90deg,transparent,#f2c6da,#f5d9a0,#f2c6da,transparent);box-shadow:0 0 12px #f5a4bd;animation:shimmer 3s infinite}
+@keyframes twinkle{50%{opacity:.4;transform:scale(.7)}}
+@keyframes shimmer{50%{opacity:.45;filter:blur(2px)}}
+.heart{position:absolute;top:50%;left:50%;font-size:48px;color:#ee91b5;opacity:0;transform:translate(-50%,-50%) scale(.2);text-shadow:0 0 30px #e95a9b}
+.heart.on{animation:heart 2.2s ease forwards}
+@keyframes heart{45%{opacity:1;transform:translate(-50%,-50%) scale(1.35)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.memory{font-size:clamp(1rem,2.5vw,1.18rem);line-height:1.9;color:#eadde8;max-width:620px;margin:0 auto}
+.memory strong{color:#f3c8d9;font-weight:normal}
+.letter{max-width:660px;margin:30px auto 0;background:linear-gradient(145deg,#fff7ed,#f6dce6);color:#42182d;padding:clamp(24px,6vw,54px);position:relative;text-align:left;box-shadow:0 25px 90px #0009,0 0 55px #c75a8750;animation:letterRise 2s ease both}
+.letter:before{content:"";position:absolute;inset:12px;border:1px solid #c78b9e66;pointer-events:none}
+@keyframes letterRise{from{opacity:0;transform:translateY(35px) rotateX(12deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+.letter h2{text-align:center;font-size:clamp(1.4rem,4vw,2.1rem);font-weight:normal;color:#741c43;margin:0 0 28px}
+.letter p{font-size:clamp(.96rem,2.4vw,1.12rem);line-height:1.9;margin:0 0 17px}
+.sign{text-align:right;color:#8b3156;font-style:italic;margin-top:26px}
+.last{font-size:clamp(1.2rem,3.5vw,2rem);color:var(--gold);line-height:1.6;margin:38px auto 0;opacity:0}
+.last.on{animation:fade 3s ease forwards}
+#replay{display:none}
+#replay.on{display:inline-block}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main class="scene"><div class="haze"></div>
+
+<section class="screen fade" id="intro">
+<div class="kicker">Before the real letter begins…</div>
+<h1>A Quick Royal<br><span style="color:#f3d7a0">Interruption</span></h1>
+<p class="lead">First, a little birthday chaos — press play with sound on.</p>
+<div class="video-frame">
+  <video id="birthdayVideo" controls playsinline preload="metadata">
+    <source src="birthday_movie_for_my_love.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+</div>
+<div class="actions">
+  <button class="btn" id="toOpening">Now, the real me ♥</button>
+  <button class="btn subtle" id="skipVideo">Skip video</button>
+</div>
+<div class="note">Keep the video file in the same folder as this page</div>
+</section>
+
+<section class="screen hidden fade" id="opening">
+<div class="kicker">A little love letter, wrapped in a film</div>
+<h1>For the One<br><span style="color:#d88eaf">I Miss</span></h1>
+<p class="lead">If I could, I would cross every mile tonight<br>just to be the first to wish you happy birthday.</p>
+<div class="actions">
+  <button class="btn" id="start">Come a little closer ✦</button>
+  <button class="btn subtle" id="backToVideo">Watch the video again</button>
+</div>
+<div class="note">A QUIET LITTLE JOURNEY TO MY HEART</div>
+</section>
+
+<section class="screen hidden" id="film">
+<div class="film-title" id="chapter">A night, two places, one heart</div>
+<div class="visual"><span class="light a">✦</span><span class="light b">✦</span><span class="bridge"></span><span class="heart" id="heart">♥</span></div>
+<div class="words" id="words"></div>
+<div class="memory hidden" id="memory"></div>
+<button class="btn" id="next">Keep going ♥</button>
+<article class="letter hidden" id="letter">
+<h2>Happy birthday, my dear husband.</h2>
+<p>Happy birthday, my dearest artemy.</p>
+<p>Though there is a great distance between us today, you are the first person who comes to mind and the one closest to my heart.</p>
+<p>On your birthday, I don’t just wish you happy days; I wish to be right by your side to share them with you.</p>
+<p>Thank you for being who you are, for your patience, and for every little detail that makes you, you.</p>
+<p>This is just a brief message—our next meeting will be the real gift.</p>
+<p class="sign">Until then, imagine my arms around you.<br>All my love, always. ♥</p>
+</article>
+<div class="last" id="last">One day, there will be no screen between us.<br>Just your arms, my smile, and the moment I’ve been waiting for.</div>
+<button class="btn" id="replay">Let’s live this little moment again</button>
+</section>
+
+</main>
+<script>
+const c=document.getElementById('sky'),x=c.getContext('2d');let stars=[];
+function size(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);stars=Array.from({length:Math.min(210,innerWidth/5)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.2+Math.random()*1.2,a:Math.random(),d:.003+Math.random()*.009}))}
+function draw(){x.clearRect(0,0,innerWidth,innerHeight);stars.forEach(s=>{s.a+=s.d;if(s.a>1||s.a<.12)s.d*=-1;x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fillStyle=`rgba(255,226,241,${s.a})`;x.fill()});requestAnimationFrame(draw)}size();draw();addEventListener('resize',size);
+
+const intro=document.getElementById('intro'),
+      birthdayVideo=document.getElementById('birthdayVideo'),
+      opening=document.getElementById('opening'),
+      film=document.getElementById('film'),
+      chapter=document.getElementById('chapter'),
+      words=document.getElementById('words'),
+      memory=document.getElementById('memory'),
+      next=document.getElementById('next'),
+      letter=document.getElementById('letter'),
+      heart=document.getElementById('heart'),
+      last=document.getElementById('last'),
+      replay=document.getElementById('replay');
+
+function goToOpening(){
+  birthdayVideo.pause();
+  intro.classList.add('hidden');
+  film.classList.add('hidden');
+  opening.classList.remove('hidden');
+}
+
+document.getElementById('toOpening').onclick=goToOpening;
+document.getElementById('skipVideo').onclick=goToOpening;
+document.getElementById('backToVideo').onclick=()=>{
+  opening.classList.add('hidden');
+  intro.classList.remove('hidden');
+  birthdayVideo.currentTime=0;
+};
+
+const scenes=[
+["Scene I · Two distant skies","Some distances are measured in miles…"],
+["Scene II · The quiet truth","…and others in the ache of missing someone."],
+["Scene III · If I could be there","Tonight, I would trade every mile for one simple thing: to be beside you."],
+["Scene IV · The little things","I would see your smile, hold your hand, hear your laugh… and let the whole world wait outside our moment."]
+];
+let i=0;
+
+document.getElementById('start').onclick=()=>{
+  opening.classList.add('hidden');
+  film.classList.remove('hidden');
+  i=0;
+  show();
+};
+
+function show(){
+  chapter.textContent=scenes[i][0];
+  words.textContent=scenes[i][1];
+  memory.classList.add('hidden');
+  letter.classList.add('hidden');
+  last.classList.remove('on');
+  replay.classList.remove('on');
+  heart.classList.remove('on');
+  next.classList.remove('hidden');
+  next.textContent=i===3?"Open the letter I wish I could hand you ♥":"Keep going ♥";
+}
+
+next.onclick=()=>{
+  if(i<3){
+    i++;
+    show();
+    if(i===2||i===3)heart.classList.add('on');
+  }else{
+    next.classList.add('hidden');
+    words.textContent="For a moment, imagine I’m right there beside you.";
+    memory.classList.remove('hidden');
+    memory.innerHTML="My head resting against your shoulder. My fingers holding yours. And a birthday kiss I’m saving up until we meet.<br><br><strong>Until then, let these words reach where my arms cannot.</strong>";
+    setTimeout(()=>letter.classList.remove('hidden'),1100);
+    setTimeout(()=>last.classList.add('on'),2800);
+    setTimeout(()=>replay.classList.add('on'),4700);
+  }
+};
+
+replay.onclick=()=>{
+  film.classList.add('hidden');
+  opening.classList.add('hidden');
+  intro.classList.remove('hidden');
+  birthdayVideo.currentTime=0;
+  i=0;
+};
+</script>
+</body>
+</html>
